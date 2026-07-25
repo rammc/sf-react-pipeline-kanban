@@ -11,7 +11,7 @@ _this_ structure — written for the next reader who wants to know
 | **Where React beats LWC**       | Drag-and-drop between columns is the canonical "this is awkward in LWC" example. The optimistic-with-rollback pattern fits in two screens of code.                                                        |
 | **Domain familiarity**          | Opportunity, Stage, Amount, CloseDate, Owner are universal across Sales / Service / Marketing devs. No CPQ datamodel or Industries object hierarchy to learn before the lesson starts.                    |
 | **SDK coverage in one feature** | A single board touches `createDataSDK`, GraphQL queries, GraphQL mutations, picklist metadata, and client-side derived state — every public surface of `@salesforce/sdk-data` that a beginner would meet. |
-| **Approachability**             | Six React components, four hooks, one zustand store. Reads end-to-end in half an hour.                                                                                                                    |
+| **Approachability**             | Six React components, five hooks, two zustand stores. Reads end-to-end in half an hour.                                                                                                                    |
 
 ## Library choices
 
@@ -32,7 +32,7 @@ present but unused is fair game to delete.
 
 The filter inputs (selected owners + date range) need to be read by
 three components: `FilterBar` (writes), `KanbanBoard` (filters),
-`ForecastSidebar` (derives). Three options:
+`ForecastBar` (derives). Three options:
 
 1. Lift state into `KanbanBoard` and prop-drill.
 2. React Context + custom Provider.
@@ -165,7 +165,7 @@ should be one PR.
 | ---------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------ |
 | Move the Amount mutation pattern into one `useUpdateOpportunity({ partial })` hook | `src/hooks/`, both card + drag-end paths                   | Refactoring without changing behaviour     |
 | Persist filter state to URL search params                                          | `filterStore.ts`, `react-router` `useSearchParams`         | State sync between store and URL           |
-| Add a "Closed Won this quarter" KPI card to ForecastSidebar                        | `ForecastSidebar.tsx`                                      | Derived state via `useMemo`                |
+| Add a "Closed Won this quarter" KPI card to ForecastBar                           | `ForecastBar.tsx`                                          | Derived state via `useMemo`                |
 | Replace hand-written types with codegen                                            | `codegen.yml`, `tsconfig.json`, all `src/types/` consumers | Build pipelines                            |
 | Add server-side filtering (Owner, CloseDate) via GraphQL `where:`                  | `OPPORTUNITIES_QUERY`, `useOpportunities`, `FilterBar`     | Push filtering across the network boundary |
 | Extend the detail-view activity query to include Events alongside Tasks            | `OPPORTUNITY_ACTIVITY_QUERY`, `useOpportunityDetail`       | Polymorphic GraphQL queries + client merge |
