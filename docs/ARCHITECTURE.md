@@ -41,7 +41,7 @@ flowchart LR
   SDK["<b>Data SDK</b><br/>executeGraphQL"]
   Hooks["<b>Hooks</b><br/>useOpportunities<br/>useStages<br/>useUpdateStage<br/>useUpdateAmount"]
   Board["<b>KanbanBoard</b><br/>owns localOpps<br/>(optimistic state)"]
-  Components["<b>Components</b><br/>Columns · Cards<br/>InlineEdit · FilterBar<br/>ForecastSidebar"]
+  Components["<b>Components</b><br/>Columns · Cards<br/>InlineEdit · FilterBar<br/>ForecastBar"]
   Filter[("<b>filterStore</b><br/>zustand")]
 
   SDK --> Hooks --> Board --> Components
@@ -162,7 +162,7 @@ sequenceDiagram
     H-->>B: void
     B-->>Form: resolved
     Form->>Card: close editor
-    Note over U: ForecastSidebar updates<br/>via useMemo on localOpps
+    Note over U: ForecastBar updates<br/>via useMemo on localOpps
   else error
     O-->>H: throw
     H-->>B: rejected
@@ -184,7 +184,7 @@ flowchart LR
   FS --> KB[KanbanBoard]
   KB -->|"useMemo(filter)"| VO["visibleOpps[]"]
   VO -->|groupByStage| Cols[KanbanColumns]
-  VO --> Forecast[ForecastSidebar]
+  VO --> Forecast[ForecastBar]
   Forecast -->|"Σ Amount × probability"| U
   Cols -->|cards re-render| U
 
@@ -210,7 +210,7 @@ load opportunities, load stages, fire one mutation. Tests mock
 
 The single shared piece of UI state — selected owners + close-date
 range — lives in zustand. Three components read it (`FilterBar`
-writes, `KanbanBoard` filters, `ForecastSidebar` aggregates), so
+writes, `KanbanBoard` filters, `ForecastBar` aggregates), so
 prop-drilling would have crossed three layers. Context would have
 worked too, but with more boilerplate per consumer.
 
@@ -226,7 +226,7 @@ Behavior split from display:
 | `OpportunityCard.tsx`                 | Pure visual card (Name / Amount / Date / Owner). Reused in `DragOverlay` without dnd-kit knowledge. |
 | `InlineEditAmount.tsx`                | `react-hook-form` for one numeric field; resolves or rejects so the parent can roll back            |
 | `FilterBar.tsx`                       | Owner chips + date inputs; reads/writes the zustand store                                           |
-| `ForecastSidebar.tsx`                 | Pure derivation over the filtered list — no own state, no own queries                               |
+| `ForecastBar.tsx`                     | Pure derivation over the filtered list — no own state, no own queries                               |
 | `BoardSkeleton.tsx`, `EmptyState.tsx` | Loading + empty placeholders                                                                        |
 
 ## Decisions
@@ -306,11 +306,10 @@ override.
 
 ## What this repo intentionally does not show
 
-- A second route. Adding one is the recommended exercise.
 - A custom Apex callout. Everything is GraphQL.
-- A real test pyramid. There are 9 tests — three for each hook plus
-  one suite for the board. They're examples of where to put tests,
-  not a coverage target.
+- A real test pyramid. There are 11 test suites across hooks,
+  components, lib, and store. They're examples of where to put
+  tests, not a coverage target.
 - Server-side filtering, pagination, infinite scroll. Bounded dataset.
 - Real-time updates / Streaming API. Optimistic UI is the substitute.
 - A design system. Spacing and colour come straight from Tailwind +
