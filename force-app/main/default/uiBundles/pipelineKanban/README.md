@@ -1,75 +1,54 @@
-# Base React App
+# Pipeline Kanban (UI Bundle)
 
-Base React App is a template application that demonstrates how to build a React UI Bundle on the Salesforce platform with Vite, TypeScript, Tailwind, shadcn/ui, and the Salesforce UI Bundle SDK. It provides a minimal shell (home, 404), routing, and GraphQL codegen support so feature apps can extend it via the patches pipeline.
+The React app behind Sales Pipeline Kanban, deployed to Salesforce as the
+`pipelineKanban` UIBundle. Built with Vite, TypeScript, Tailwind, shadcn/ui
+and the Salesforce UI Bundle SDK.
 
-This UI Bundle lives inside an SFDX project. The project root is the directory that contains `force-app/` and `sfdx-project.json`. Run the commands in the sections below from the paths indicated.
-
-## Table of contents
-
-- [Run (development)](#run-development)
-- [Build](#build)
-- [Deploy](#deploy)
-- [Test](#test)
+This directory only covers the day-to-day commands. Repo-level documentation
+lives in [`docs/`](../../../../../docs): [SETUP](../../../../../docs/SETUP.md),
+[ARCHITECTURE](../../../../../docs/ARCHITECTURE.md) and
+[TEACHING-NOTES](../../../../../docs/TEACHING-NOTES.md).
 
 ## Run (development)
 
-From the UI Bundle directory (`force-app/main/default/uiBundles/base-react-app`):
+From this directory (`force-app/main/default/uiBundles/pipelineKanban`):
 
 ```bash
 npm install
-npm run dev
+npm run dev            # Vite dev server, http://localhost:5173
+npm run dev:design     # design mode with mock data
 ```
-
-This starts the Vite dev server (e.g. http://localhost:5173). Use `npm run dev:design` to run in design mode.
 
 ## Build
 
-From the UI Bundle directory:
-
 ```bash
-npm install
-npm run build
+npm run build          # tsc -b && vite build -> dist/
 ```
-
-The production build is written to `dist/` inside the UI Bundle folder. Deploy using the steps in [Deploy](#deploy).
 
 ## Deploy
 
-From the **SFDX project root** (the directory that contains `force-app/`):
-
-1. Build the UI Bundle:
-
-   ```bash
-   cd force-app/main/default/uiBundles/base-react-app && npm install && npm run build && cd -
-   ```
-
-2. Deploy the UI Bundle only:
-
-   ```bash
-   sf project deploy start --source-dir force-app/main/default/ui-bundles --target-org <alias>
-   ```
-
-   Or deploy all metadata:
-
-   ```bash
-   sf project deploy start --source-dir force-app --target-org <alias>
-   ```
-
-   Replace `<alias>` with your target org alias.
-
-## Test
-
-From the UI Bundle directory:
+From the SFDX project root (the directory with `sfdx-project.json`):
 
 ```bash
-npm install
-npm run test
+cd force-app/main/default/uiBundles/pipelineKanban && npm install && npm run build && cd -
+sf project deploy start --source-dir force-app --target-org <alias>
 ```
 
-This runs the unit test suite (Vitest). For end-to-end tests from the **base-react-app package root**:
+## Test and lint
 
 ```bash
-npm run test:e2e
+npm run test           # Vitest unit tests
+npm run lint           # ESLint
 ```
 
-This installs dependencies, builds with E2E asset rewrites, and runs Playwright. Ensure Chromium is installed (`npx playwright install chromium` if needed).
+There is no end-to-end suite in this repo.
+
+## GraphQL codegen (optional)
+
+Hand-written types are the default (see
+[ARCHITECTURE](../../../../../docs/ARCHITECTURE.md)). With a connected org:
+
+```bash
+npm run graphql:schema
+npm run graphql:codegen
+```

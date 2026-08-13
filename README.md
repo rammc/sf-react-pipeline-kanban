@@ -115,7 +115,7 @@ state, and only adds what that phase teaches:
 | 2     | `feat: add Data SDK client, GraphQL queries, and typed hooks`               | `createDataSDK`, GraphQL strings, three minimal hooks, six unit tests                                           |
 | 3     | `feat: render static Kanban from Salesforce data + verify against live org` | Static board with real data, schema verified against a live sandbox, three plugin bugs found and patched        |
 | 4     | `feat: drag-and-drop stage updates with optimistic UI`                      | dnd-kit + `DragOverlay`, optimistic state in `KanbanBoard`, sonner toast on rollback                            |
-| 5     | `feat: filters, weighted forecast, and inline amount edit`                  | zustand filter store, `ForecastBar`, `react-hook-form`-driven inline edit                                   |
+| 5     | `feat: filters, weighted forecast, and inline amount edit`                  | zustand filter store, `ForecastBar`, `react-hook-form`-driven inline edit                                       |
 | 6     | `docs: README, architecture notes, and teaching guide`                      | Tests, error boundary, CI, the full doc set                                                                     |
 | 7     | `feat: stage funnel chart in forecast bar`                                  | Recharts integration, click-to-filter funnel as embedded visualisation                                          |
 | 8     | `feat: close-date heatmap calendar with click-to-filter`                    | Custom SVG heatmap (no chart library), owner-aware filtering, collapsible. Contrast pattern to Phase 7          |
@@ -140,7 +140,7 @@ each step touched.
 
 ## Further reading
 
-- [Multi-Framework Beta documentation](https://developer.salesforce.com/docs/platform/multi-framework/) (Salesforce)
+- [Multi-Framework documentation](https://developer.salesforce.com/docs/platform/multiframework/guide/reactdev-overview.html) (Salesforce)
 - [`trailheadapps/multiframework-recipes`](https://github.com/trailheadapps/multiframework-recipes): pattern-by-pattern recipes (a step beyond this repo)
 - [Property Management Multi-Framework App](https://github.com/trailheadapps): a full sample app (the next step beyond recipes)
 
