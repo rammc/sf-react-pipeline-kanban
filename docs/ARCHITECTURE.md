@@ -245,7 +245,7 @@ The template ships codegen wiring (`graphql-codegen` + a schema
 fetcher), but it requires an authenticated org at build time. For a
 tutorial repo that should clone-and-run, hand-typed shapes in
 `src/types/opportunity.ts` are clearer and remove the org gate.
-`docs/SETUP.md#codegen-requires-a-connected-org` describes how to
+`docs/SETUP.md#4-codegen-requires-a-connected-org` describes how to
 enable codegen if you want to.
 
 ### Optimistic update lives in `KanbanBoard`
@@ -277,12 +277,11 @@ SLDS-React or MUI. The discipline rule: only use the shadcn pieces
 you actually need (Card, Avatar, Skeleton, Button, Input, sonner).
 We do **not** add components ahead of demand.
 
-### react-router kept, single route
+### react-router kept, two routes
 
 The template ships `react-router` as part of its shell. Stripping it
-would have cost more than it saved. A single `/` route renders
-KanbanBoard. Adding `/opportunity/:id` is a stretch goal —
-see `docs/TEACHING-NOTES.md`.
+would have cost more than it saved. `/` renders KanbanBoard;
+`/opportunity/:id` renders the detail view (see "Routes" above).
 
 ## Visualisation as workflow navigation
 
