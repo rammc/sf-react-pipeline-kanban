@@ -2,7 +2,7 @@
   "name": "sf-react-pipeline-kanban",
   "private": true,
   "version": "1.0.0",
-  "description": "Teaching repo for Salesforce Multi-Framework (React on Platform) — drag-and-drop Sales Pipeline Kanban demo.",
+  "description": "Teaching repo for Salesforce Multi-Framework (React on Platform) \u2014 drag-and-drop Sales Pipeline Kanban demo.",
   "scripts": {
     "lint": "eslint **/{aura,lwc}/**/*.js",
     "prettier": "prettier --write \"**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}\"",
@@ -31,5 +31,9 @@
     "**/{aura,lwc}/**/*.js": [
       "eslint"
     ]
+  },
+  "overrides": {
+    "minimatch@>=7": "^11.0.28",
+    "@babel/core": "^7.29.13"
   }
 }

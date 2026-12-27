@@ -144,6 +144,10 @@ each step touched.
 - [`trailheadapps/multiframework-recipes`](https://github.com/trailheadapps/multiframework-recipes): pattern-by-pattern recipes (a step beyond this repo)
 - [Property Management Multi-Framework App](https://github.com/trailheadapps): a full sample app (the next step beyond recipes)
 
+## Release notes
+
+See the [changelog](CHANGELOG.md).
+
 ## License & contributing
 
 [MIT](LICENSE). Issues and PRs welcome. There's a deliberately short
